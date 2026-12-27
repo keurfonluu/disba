@@ -83,7 +83,8 @@ class EigenFunction(Base):
             self._dc,
         )
 
-        depth = self._thickness.cumsum() - self._thickness[0]
+        # Eigenfunctions are evaluated at layer tops, including the half-space.
+        depth = np.r_[0.0, self._thickness[:-1].cumsum()]
         if wave == "love":
             uu, tt = egn.T
             wegn = LoveEigen(depth, uu, tt, t, mode)

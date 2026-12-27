@@ -322,15 +322,12 @@ def shup(omega, wvno, d, a, b, rho):
     tt = np.zeros(mmax, dtype=np.float64)
     exl = np.zeros(mmax, dtype=np.float64)
 
-    # Kludge for fluid core
+    # Unit displacement at the top of the half-space, before normalization.
+    # A decaying SH wave has traction -mu * rb * u. A fluid has zero shear traction.
+    uu[-1] = 1.0
     if b[-1] > 0.01:
-        dpth = 0.0
-        rb, mu, cosq, _, _, _, eexl = varl(mmax - 1, omega, wvno, dpth, b, rho)
-        uu[-1] = 0.0
+        rb, mu, _, _, _, _, _ = varl(mmax - 1, omega, wvno, 0.0, b, rho)
         tt[-1] = -mu * rb
-    else:
-        uu[-1] = 0.0
-        tt[-1] = 1.0
 
     for i in range(mmax - 2, -1, -1):
         if b[i] > 0.01:

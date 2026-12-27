@@ -437,7 +437,8 @@ def fast_delta(wvno, omega, d, alpha, beta, rho, llw):
         else 0.0
     )
 
-    return np.real(X[1] + s * X[3] - r * (X[3] + s * X[4]))
+    # The two rows of the half-space contraction use distinct minors.
+    return np.real(X[1] + s * X[2] - r * (X[3] + s * X[4]))
 
 
 @jitted
